@@ -184,21 +184,18 @@ h2{font-family:var(--ff-h);font-weight:900;font-size:clamp(28px,8.4vw,36px);line
 .card .lbl{display:inline-block;padding:6px 14px;border-radius:99px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#4a2300;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .card h2{margin-top:12px;font-size:clamp(27px,8vw,33px)}
 .card .lead{margin:10px auto 0;font-size:15.5px;line-height:1.45;font-weight:500;color:rgba(244,248,255,.88)}
-.offers{display:flex;flex-direction:column;gap:12px;text-align:left}
-.offer{position:relative;padding:15px 14px 14px;border-radius:18px;background:linear-gradient(160deg,rgba(255,211,107,.2),rgba(255,211,107,.06));border:1.5px solid rgba(255,211,107,.55);opacity:0;transform:scale(.94);animation:perk .5s ease-out forwards}
+'.sec{margin:20px 0 10px;font-family:var(--ff-h);font-weight:900;font-size:18px;text-align:left;display:flex;align-items:center;gap:8px}
+.sec small{font-family:var(--ff-b);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4a2300;background:var(--gold);padding:3px 8px;border-radius:99px}
+.offers{display:flex;flex-direction:column;gap:10px;text-align:left}
+.offer{position:relative;padding:14px;border-radius:18px;background:linear-gradient(160deg,rgba(255,211,107,.2),rgba(255,211,107,.06));border:1.5px solid rgba(255,211,107,.55);opacity:0;transform:scale(.94);animation:perk .5s ease-out forwards}
 .offer:nth-child(1){animation-delay:.4s}.offer:nth-child(2){animation-delay:.55s}.offer:nth-child(3){animation-delay:.7s}.offer:nth-child(4){animation-delay:.85s}
 @keyframes perk{to{opacity:1;transform:none}}
-.offer h3{font-family:var(--ff-h);font-weight:900;font-size:clamp(18px,5.4vw,22px);line-height:1.15;color:#fff;text-transform:none;overflow-wrap:anywhere}
-.code-row{display:flex;align-items:stretch;gap:10px;margin-top:12px}
-.code{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 10px;border-radius:12px;border:2px dashed rgba(255,211,107,.8);background:rgba(5,10,40,.5);text-align:center}
-.code small{font-size:11px;letter-spacing:.06em;color:rgba(244,248,255,.75);font-weight:800;line-height:1.2}
-.code b{font-family:var(--ff-h);font-size:21px;letter-spacing:.1em;color:var(--gold);white-space:nowrap;line-height:1.15}
-.copy{flex:none;min-width:112px;padding:0 12px;border-radius:12px;background:rgba(191,230,255,.16);border:1.5px solid rgba(191,230,255,.5);color:#fff;font-weight:800;font-size:14.5px;transition:background .2s,border-color .2s}
-.copy:active{transform:scale(.97)}
-.copy.done{background:rgba(123,224,176,.22);border-color:var(--mint);color:var(--mint)}
-.btn.small{min-height:52px;padding:12px 18px;border-radius:16px;font-size:clamp(16px,4.4vw,18px);margin-top:12px}
-.card .offer .btn{margin-top:12px}
-.tg-block{margin-top:22px;padding-top:4px}
+.offer h3{font-family:var(--ff-h);font-weight:900;font-size:clamp(16.5px,4.8vw,20px);line-height:1.2;color:#fff;text-transform:none;overflow-wrap:anywhere}
+.offer.zero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.code{flex:none;text-align:center;padding:8px 12px;border-radius:12px;border:2px dashed rgba(255,211,107,.8);background:rgba(5,10,40,.5)}
+.code small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,248,255,.7);font-weight:800}
+.code b{display:block;margin-top:2px;font-family:var(--ff-h);font-size:19px;letter-spacing:.12em;color:var(--gold);white-space:nowrap}
+.code .lk{display:inline-block;margin-right:4px;font-size:14px;vertical-align:1px}
 .code-hint{margin:8px 2px 0;text-align:left;font-size:13.5px;line-height:1.4;font-weight:700;color:var(--gold)}
 .card .btn{margin-top:20px}
 .fine{margin-top:12px;font-size:12.5px;color:rgba(244,248,255,.62);font-weight:600;line-height:1.4}
@@ -275,13 +272,11 @@ body.has-sticky .sticky:not(.hide){transform:none;pointer-events:auto}
         <span class="lbl" id="tLbl"></span>
         <h2 id="tRevH"></h2>
         <p class="lead" id="tLead"></p>
+        <h3 class="sec"><span id="tOffH"></span><small id="tOffTag"></small></h3>
         <div class="offers" id="offers"></div>
         <p class="code-hint" id="tCodeHint"></p>
-        <div class="tg-block">
-          <h3 class="sec" id="tTgH"></h3>
-          <a class="btn gold pulse tgCta" id="mainCta" data-pos="main" target="_blank" rel="noopener noreferrer"></a>
-          <p class="fine" id="tFine"></p>
-        </div>
+        <a class="btn gold pulse tgCta" id="mainCta" data-pos="main" target="_blank" rel="noopener noreferrer"></a>
+        <p class="fine" id="tFine"></p>
       </div>
     </div>
     <footer class="foot"><span class="age">18+</span><br><span class="tFoot"></span></footer>
@@ -305,10 +300,10 @@ const CONFIG = {
   },
   // Offers (headline text exactly as supplied). code: '' = no code. Links open in a new tab.
   offers: [
-    { head: 'IKI 4000€ + 150 NEMOKAMŲ SUKIMŲ', code: 'CASINO', url: 'https://on.spinhub100.com/promoRedirect?key=ej0xMzUyNTU2NCZsPTEzNTI1MDA3JnA9NjU5Mw%3D%3D' },
-    { head: 'PREMIJA BE PERŽAIDIMO REIKALAVIMO', code: '', url: 'http://record.wizardaffiliates.com/_BEEtY8TaSwPBkgpoV0de5mNd7ZgqdRLk/29/' },
-    { head: 'IKI 300€ + 100 NEMOKAMŲ SUKIMŲ', code: 'SWEET', url: 'https://record.wolfyaffiliates.com/_Sgq1QREFX3CU9J4xpxpxGmNd7ZgqdRLk/18/' },
-    { head: '100 NEMOKAMŲ SUKIMŲ BE DEPOZITO', code: 'GURU100', url: 'https://casinoguru.lt/tgmrk/iris.casino/' }
+    { head: 'IKI 4000€ + 150 NEMOKAMŲ SUKIMŲ', code: 'CA***NO' },
+    { head: 'PREMIJA BE PERŽAIDIMO REIKALAVIMO' },
+    { head: 'IKI 300€ + 100 NEMOKAMŲ SUKIMŲ', code: 'SW***ET' },
+    { zero: true, head: '100 NEMOKAMŲ SUKIMŲ BE DEPOZITO', code: 'GU***00' }
   ],
   // All user-facing copy (Lithuanian, informal "tu" form)
   t: {
@@ -338,17 +333,15 @@ const CONFIG = {
     giftH: 'Išsirink savo <em>dovanų dėžutę</em>',
     giftP: 'Pasirink vieną iš trijų – dovana jau laukia.',
     lbl: 'Tu laimėjai!',
-    revH: 'Tavo <em>kalėdinės dovanos</em> ❄️',
-    lead: 'Snieguolė paruošė tau keturis pasiūlymus. Pasirink, kuris patinka labiausiai.',
-    codeL: 'kodas:',
-    copy: 'Kopijuoti',
-    copied: 'Nukopijuota ✓',
-    offerBtn: 'Gauti pasiūlymą',
-    codeHint: 'Nukopijuok kodą ir nepamiršk jo įvesti. Taikomos kiekvieno pasiūlymo sąlygos.',
-    tgH: 'Būk mūsų bendruomenėje',
-    cta: 'Prisijunk prie Telegram grupės',
-    ctaSticky: 'Prisijunk prie grupės',
-    fine: 'Nuoroda atsidarys Telegram'
+    revH: 'Tu patekai į <em>Lucky Guru</em> ❄️',
+    lead: 'Dabar turi vietą mūsų Telegram grupėje. Būtent ten rasi akcijų kodus, bonusus ir visus pasiūlymus – beliko tik prisijungti ir juos susirasti.',
+    codeL: 'Tavo kodas',
+    codeHint: 'Pilną kodą rasi grupėje.',
+    offH: 'Dabar grupėje',
+    offTag: 'Tik grupėje',
+    cta: 'Prisijunk prie grupės ir gauk kodą',
+    ctaSticky: 'Gauk kodą grupėje',
+    fine: 'Atsidarys Telegram · Kodo ieškok grupėje'
   }
 };
 
@@ -380,7 +373,7 @@ document.querySelectorAll('.tFoot').forEach(e => e.textContent = T.foot);
 ['heroImg','stageImg','peekImg','giftCharImg'].forEach(function(id){ var el=$(id); if(!el) return; if(id==='stageImg') el.src = CH.avatar || CH.image; else el.src = CH.image; el.alt = CH.name; });
 $('stageName').textContent = CH.name; $('stageSub').textContent = T.charSub;
 $('tGiftH').innerHTML = T.giftH; $('tGiftP').textContent = T.giftP;
-$('tTgH').textContent = T.tgH;
+$('tOffH').textContent = T.offH; $('tOffTag').textContent = T.offTag;
 $('tLbl').textContent = T.lbl; $('tRevH').innerHTML = T.revH; $('tLead').textContent = T.lead; $('tFine').textContent = T.fine; $('tCodeHint').textContent = T.codeHint;
 const TG_SVG = '<svg class="tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13 1.7 11.5c-1-.3-1-1 .2-1.5L20.3 2.9c.9-.3 1.6.2 1.6 1.4z"/></svg>';
 document.querySelectorAll('.tgCta').forEach(a => {
@@ -510,25 +503,10 @@ async function runChat() {
 function showGifts() { show('s-gift'); dl('gift_view', { interest: answers.interest, wish: answers.wish }); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 function buildReveal() {
-  $('offers').innerHTML = CONFIG.offers.map((o, i) =>
-    '<div class="offer"><h3>' + esc(o.head) + '</h3>' +
-    (o.code ? '<div class="code-row"><div class="code"><small>' + esc(T.codeL) + '</small><b>' + esc(o.code) + '</b></div><button type="button" class="copy" data-code="' + esc(o.code) + '" data-i="' + (i + 1) + '">' + esc(T.copy) + '</button></div>' : '') +
-    '<a class="btn gold small offerCta" data-i="' + (i + 1) + '" href="' + esc(o.url) + '" target="_blank" rel="noopener"><span>' + esc(T.offerBtn) + '</span></a></div>').join('');
-  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => copyCode(b)));
-  document.querySelectorAll('.offerCta').forEach(a => a.addEventListener('click', () => {
-    dl('offer_click', { offer: Number(a.dataset.i), interest: answers.interest, wish: answers.wish, gift: answers.gift });
-    if (window.fbq) fbq('trackCustom', 'OfferClick', { offer: Number(a.dataset.i) });
-  }));
-}
-function copyCode(btn) {
-  const code = btn.dataset.code;
-  const done = () => { btn.textContent = T.copied; btn.classList.add('done'); dl('code_copy', { offer: Number(btn.dataset.i), code: code }); setTimeout(() => { btn.textContent = T.copy; btn.classList.remove('done'); }, 2000); };
-  const fallback = () => {
-    const ta = document.createElement('textarea'); ta.value = code; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99);
-    try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
-  };
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code).then(done, fallback); else fallback();
+  $('offers').innerHTML = CONFIG.offers.map(o =>
+    '<div class="offer' + (o.zero || o.code ? ' zero' : '') + '"><h3>' + esc(o.head) + '</h3>' +
+    (o.code ? '<div class="code"><small>' + esc(T.codeL) + '</small><b><span class="lk" aria-hidden="true">🔒</span>' + esc(o.code) + '</b></div>' : '') +
+    '</div>').join('');
 }
 let opened = false;
 document.querySelectorAll('.gift').forEach(g => g.addEventListener('click', async () => {

@@ -3,12 +3,12 @@
 Single vanilla `index.html` + dependency-free `server.js` (`/health`, `/assets/*`, everything else → index.html).
 
 Flow: intro (Snieguolė) → chat (18+ confirm, casino/sport, wish) → pick 1 of 3 gift boxes → win screen
-(4 offers with copy-code buttons + links, CTA → Telegram group). Sticky Telegram CTA appears only after the gift is opened.
+(teaser of exclusive group offers with partially masked codes, one CTA → Telegram group, no casino links). Sticky Telegram CTA appears only after the gift is opened.
 
 ## Edit (top of the `<script>` in index.html → `CONFIG`)
 - `TELEGRAM_URL` – group invite link
 - `PIXEL_IDS` – Meta Pixel IDs (same as Lucky Latvia). Empty = nothing loaded. `PageView` on load, `Lead` on Telegram CTA click, custom `OfferClick` on offer clicks.
-- `offers` – headline / code / url of the 4 offers (`code: ''` hides the code + copy button)
+- `offers` – teaser headlines and masked codes of the 4 offers (no URLs; the full codes live in the Telegram group)
 - `t.*` – all Lithuanian copy
 
 ## dataLayer events

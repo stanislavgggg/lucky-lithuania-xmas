@@ -31,14 +31,20 @@ def run(p, vp, name, age="yes", i="casino", w="bonus", full=True):
     pg.evaluate("window.scrollTo(0,document.body.scrollHeight)"); pg.wait_for_timeout(600); S("08-win-bottom")
     pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(300)
     if full: pg.screenshot(path=OUT + f"{PFX}-{name}-09-win-full.png", full_page=True)
-    # copy test
-    btn = pg.locator('.copy[data-code="CASINO"]'); btn.scroll_into_view_if_needed(); btn.click(force=True); pg.wait_for_timeout(300)
-    clip = pg.evaluate("navigator.clipboard.readText()")
-    print(name, "CLIPBOARD after click:", clip, "| label:", btn.inner_text())
-    info = pg.evaluate("""() => ({
-      offers: [...document.querySelectorAll('.offer')].map(o => ({h: o.querySelector('h3').textContent, code: (o.querySelector('.code b')||{}).textContent||null, copyBtn: !!o.querySelector('.copy'), href: o.querySelector('a').href, target: o.querySelector('a').target, rel: o.querySelector('a').rel})),
-      tg: [...document.querySelectorAll('a[href*="t.me"]')].map(a => ({id: a.id, href: a.href, target: a.target, rel: a.rel})),
-      foot: document.querySelector('.tFoot').textContent, pixelLoaded: typeof window.fbq, dl: window.dataLayer.map(x => x.event)})""")
+    info = pg.evaluate("""() => {
+      const imgs = [...document.images].map(i => i.currentSrc || i.src);
+      const pixels = (window.fbq && fbq.instance && (fbq.instance.pixelsById || fbq.instance.pixels)) || {};
+      const ids = Array.isArray(pixels) ? pixels.map(p => p.id || p) : Object.keys(pixels);
+      return {
+        offers: [...document.querySelectorAll('.offer')].map(o => ({h: (o.querySelector('h3')||{}).textContent, code: (o.querySelector('.code b')||{}).textContent||null, hasCopy: !!o.querySelector('.copy, .offerCta, a'), links: [...o.querySelectorAll('a')].map(a=>a.href)})),
+        tg: [...document.querySelectorAll('a[href*="t.me"]')].map(a => ({id: a.id, href: a.href, target: a.target, rel: a.rel})),
+        allHrefs: [...document.querySelectorAll('a')].map(a => a.href),
+        imgs,
+        foot: document.querySelector('.tFoot').textContent,
+        fbq: { on: typeof window.fbq==='function', loaded: !!(window.fbq && fbq.loaded), ids, scripts: [...document.scripts].map(s=>s.src).filter(s=>/fbevents|facebook/.test(s)) },
+        dl: window.dataLayer.map(x => x.event)
+      };
+    }""")
     print(name, json.dumps(info, ensure_ascii=False, indent=1))
     b.close()
 with sync_playwright() as p:
