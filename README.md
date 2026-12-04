@@ -7,7 +7,7 @@ Flow: intro (Snieguolė) → chat (18+ confirm, casino/sport, wish) → pick 1 o
 
 ## Edit (top of the `<script>` in index.html → `CONFIG`)
 - `TELEGRAM_URL` – group invite link
-- `PIXEL_IDS` – **empty placeholder**. Put Meta Pixel IDs here; empty = nothing loaded. `PageView` on load, `Lead` on Telegram CTA click, custom `OfferClick` on offer clicks.
+- `PIXEL_IDS` – Meta Pixel IDs (same as Lucky Latvia). Empty = nothing loaded. `PageView` on load, `Lead` on Telegram CTA click, custom `OfferClick` on offer clicks.
 - `offers` – headline / code / url of the 4 offers (`code: ''` hides the code + copy button)
 - `t.*` – all Lithuanian copy
 
