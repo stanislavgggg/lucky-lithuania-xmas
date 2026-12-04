@@ -1,0 +1,9 @@
+{
+  "name": "lucky-lithuania-xmas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lucky Guru LT Christmas pre-landing: Snieguolė chat + gift boxes -> offers + Telegram group",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
